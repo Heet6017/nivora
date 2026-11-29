@@ -41,8 +41,8 @@ async function write(rel, html) {
 
 const publicPages = [
   ['index.html', META.home],
-  ['guide/winter-smog/index.html', META.guide],
-  ['how-it-works/index.html', META.howItWorks],
+  ['guide/winter-smog.html', META.guide],
+  ['how-it-works.html', META.howItWorks],
 ];
 for (const [file, meta] of publicPages) await write(file, page(meta, render(meta.path)));
 await write('404.html', page(META.notFound, render('/this-page-does-not-exist')));
@@ -54,11 +54,11 @@ const shell = page({
   path: '/app',
   noindex: true,
 });
-for (const p of ['app', 'login', 'signup', 'onboarding']) await write(`${p}/index.html`, shell);
+for (const p of ['app', 'login', 'signup', 'onboarding']) await write(`${p}.html`, shell);
 
 await write(
   '_redirects',
-  ['/app/*  /app/index.html  200', '/guide  /guide/winter-smog  301', ''].join('\n'),
+  ['/app/*  /app  200', '/guide  /guide/winter-smog  301', ''].join('\n'),
 );
 await write(
   '_headers',

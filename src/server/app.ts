@@ -401,7 +401,7 @@ export function createApp(deps: AppDeps) {
     // anything else unknown gets a real 404 so crawlers never index soft errors.
     app.get(/^\/app(\/.*)?$/, (_req, res) => {
       res.set('Cache-Control', 'no-cache');
-      res.sendFile(path.join(staticDir, 'app', 'index.html'));
+      res.sendFile(path.join(staticDir, 'app.html'));
     });
     app.use((_req, res) => {
       res.status(404).set('Cache-Control', 'no-cache');
