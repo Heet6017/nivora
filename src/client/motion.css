@@ -1,0 +1,753 @@
+/*
+ * Motion and interaction system. Each block names the animation principle or UX law it applies.
+ * Everything here switches off under prefers-reduced-motion (block at the end).
+ */
+
+:root {
+  /* Snappy timing: three durations only. */
+  --dur-snap: 120ms;
+  --dur-quick: 200ms;
+  --dur-base: 320ms;
+  /* Slow in and slow out. */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Follow-through: a small overshoot that settles. */
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Squash and stretch: a check button squashes on contact and springs back. */
+.action__toggle[aria-pressed='true'],
+.symptom[aria-pressed='true'] {
+  animation: squash 0.45s var(--ease-overshoot);
+}
+
+@keyframes squash {
+  30% {
+    transform: scale(1.18, 0.82);
+  }
+  55% {
+    transform: scale(0.9, 1.12);
+  }
+}
+
+/* Anticipation: buttons wind up by pressing in; their icons pull back before moving on. */
+.button:active {
+  transform: translateY(1px) scale(0.96);
+  transition-duration: var(--dur-snap);
+}
+
+.button:hover svg {
+  animation: wind-up var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes wind-up {
+  35% {
+    transform: translateX(-3px);
+  }
+  100% {
+    transform: translateX(3px);
+  }
+}
+
+/* Staging: the step under the pointer stays in focus while the rest step back. */
+.actions .action {
+  transition:
+    opacity var(--dur-quick) var(--ease-in-out),
+    background-color var(--dur-quick) ease;
+}
+
+.actions:has(.action:hover) .action:not(:hover) {
+  opacity: 0.55;
+}
+
+/* Pose to pose: blocks arrive through defined key poses, one after another. */
+.page-head,
+.jump,
+.stack > section,
+.sos {
+  animation: pose 0.6s var(--ease-out) both;
+}
+
+.jump {
+  animation-delay: 0.9s;
+}
+
+.stack > section:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.stack > section:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.stack > section:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes pose {
+  0% {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Follow-through and overlapping action: menus overshoot, then their rows settle in turn. */
+.popover {
+  animation: drop var(--dur-base) var(--ease-overshoot) both;
+  transform-origin: top right;
+}
+
+.popover li,
+.menu a,
+.menu button {
+  animation: fade-up var(--dur-base) var(--ease-out) both;
+}
+
+.popover li:nth-child(2),
+.menu a:nth-of-type(1) {
+  animation-delay: 40ms;
+}
+
+.popover li:nth-child(3),
+.menu a:nth-of-type(2) {
+  animation-delay: 80ms;
+}
+
+.popover li:nth-child(n + 4),
+.menu button {
+  animation-delay: 120ms;
+}
+
+/* Moving in arcs: the tick swoops in on a curve, not a straight line. */
+.action__toggle {
+  position: relative;
+}
+
+.action__tick {
+  offset-path: path('M -10 10 Q -8 -10 0 0');
+  offset-rotate: 0deg;
+  animation: arc var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes arc {
+  from {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 1;
+  }
+}
+
+/* Secondary action: a +1 drifts away on an arc as the main action completes. */
+.plus-one {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--leaf);
+  pointer-events: none;
+  offset-path: path('M 0 0 Q 16 -20 8 -44');
+  offset-rotate: 0deg;
+  animation: float-away 0.9s var(--ease-out) forwards;
+}
+
+@keyframes float-away {
+  from {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  to {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+/* Exaggerated feedback: errors shake; a finished plan bursts into leaves. */
+.error {
+  animation: shake 0.42s var(--ease-out);
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+.burst {
+  position: fixed;
+  left: 50%;
+  top: 40%;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.burst span {
+  position: absolute;
+  width: 0.7rem;
+  height: 1.1rem;
+  border-radius: 0.7rem 0;
+  background: var(--leaf);
+  transform: rotate(calc(var(--n) * 25.7deg));
+  animation: burst 1.2s var(--ease-out) forwards;
+}
+
+.burst span:nth-child(3n) {
+  background: var(--leaf-light);
+}
+
+.burst span:nth-child(4n) {
+  background: var(--bark);
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: rotate(calc(var(--n) * 25.7deg)) translateY(0) scale(0.4);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--n) * 25.7deg + 90deg)) translateY(-160px) scale(1);
+  }
+}
+
+/* Solid drawing: cards have depth and tilt in perspective under the pointer. */
+.live-card,
+.calc__result div,
+.swap,
+.sos__call,
+.near__link,
+.jump__link {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-quick) ease,
+    border-color var(--dur-quick) ease;
+}
+
+.live-card:hover,
+.calc__result div:hover,
+.sos__call:hover,
+.near__link:hover,
+.jump__link:hover {
+  transform: perspective(700px) rotateX(4deg) rotateY(-4deg) translateY(-4px);
+}
+
+.swap:hover {
+  transform: perspective(700px) rotateX(3deg) translateY(-4px);
+}
+
+/* Fitts's law: hit areas larger than the visible target. */
+.icon-button::after,
+.avatar::after,
+.action__toggle::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+
+.avatar {
+  position: relative;
+}
+
+.action__toggle {
+  width: 3rem;
+  height: 3rem;
+}
+
+.action {
+  grid-template-columns: 3rem 7.5rem minmax(0, 1fr);
+}
+
+/* Doherty threshold: a skeleton shows the shape of the page in the first frame. */
+.skeleton {
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton--hero {
+  height: 15rem;
+  border-radius: var(--r-lg);
+}
+
+.skeleton--line {
+  height: 1.6rem;
+  width: 55%;
+}
+
+.skeleton--block {
+  height: 12rem;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Frequency of use: the sections opened most, one tap away. */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.jump__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.jump__link:hover {
+  border-color: var(--leaf);
+  background: var(--field);
+}
+
+/* Health and safety */
+
+.health {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.sos {
+  padding: 1.5rem;
+  border-radius: var(--r-lg);
+  background-color: var(--forest);
+  background-image: url('/contours.svg');
+  background-size: cover;
+  color: var(--on-dark);
+}
+
+.sos h2 {
+  font-size: var(--step-1);
+  margin-bottom: 1rem;
+}
+
+.sos__primary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.sos__call {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--r-md);
+  background: var(--forest-2);
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
+.sos__call:first-child {
+  background: var(--danger);
+}
+
+.sos__call:hover {
+  background: var(--leaf);
+}
+
+.sos__call:first-child:hover {
+  background: #b23d2c;
+}
+
+.sos__number {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.sos__label {
+  font-weight: 700;
+}
+
+.sos__hint {
+  font-size: var(--step--1);
+  color: var(--on-dark-muted);
+}
+
+.sos__call:first-child .sos__hint {
+  color: #f1d6d0;
+}
+
+.sos__more {
+  margin-top: 1rem;
+}
+
+.sos__more summary {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sos__more ul {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.25rem 1.5rem;
+}
+
+.sos__more li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--forest-2);
+}
+
+.sos__more a {
+  color: var(--leaf-light);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.near {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.near__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.near__link svg {
+  color: var(--leaf);
+}
+
+.near__link:hover {
+  border-color: var(--leaf);
+}
+
+.ready {
+  margin-top: 1.25rem;
+}
+
+.ready h3 {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.ready ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.symptoms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.symptom {
+  min-height: 2.9rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  background: var(--field);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-quick) ease,
+    border-color var(--dur-quick) ease;
+}
+
+.symptom:hover {
+  border-color: var(--forest);
+}
+
+.symptom[aria-pressed='true'] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--on-dark);
+}
+
+.triage {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--r-lg);
+  animation: pose 0.5s var(--ease-out) both;
+}
+
+.triage h3 {
+  font-size: var(--step-1);
+}
+
+.triage ol {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.triage--emergency {
+  background: var(--danger);
+  color: var(--on-leaf);
+}
+
+.triage--doctor {
+  background: var(--cat-poor);
+  color: var(--forest);
+}
+
+.triage--home {
+  background: var(--leaf);
+  color: var(--on-leaf);
+}
+
+.triage__calls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.triage__calls .button {
+  background: var(--on-leaf);
+  border-color: var(--on-leaf);
+  color: var(--danger);
+}
+
+.triage__calls .button--line {
+  background: transparent;
+  color: var(--on-leaf);
+}
+
+.breathe {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.breathe h2 {
+  font-size: var(--step-1);
+}
+
+.breathe p {
+  margin-top: 0.4rem;
+}
+
+.breathe__stage {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.breathe__orb {
+  width: 8rem;
+  height: 8rem;
+  margin: 1.25rem 0;
+  border-radius: 50%;
+  background-color: var(--leaf);
+  background-image: url('/contours.svg');
+  background-size: 260%;
+  transform: scale(0.85);
+  transition: transform 4s var(--ease-in-out);
+}
+
+.breathe__orb[data-phase='rest'] {
+  animation: idle 3s var(--ease-in-out) infinite alternate;
+}
+
+/* Squash and stretch: the orb widens on the way in and lengthens on the way out. */
+.breathe__orb[data-phase='in'] {
+  transform: scale(1.32, 1.24);
+  transition-duration: 2s;
+}
+
+.breathe__orb[data-phase='out'] {
+  transform: scale(0.82, 0.88);
+  transition-duration: 4s;
+}
+
+@keyframes idle {
+  to {
+    transform: scale(0.92);
+  }
+}
+
+.breathe__cue {
+  font-family: var(--font-display);
+  font-weight: 600;
+  min-height: 2.6em;
+}
+
+.kit {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.kit li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.ecard__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.ecard__fields {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ecard__print {
+  align-self: start;
+  padding: 1.25rem;
+  border: 2px solid var(--forest);
+  border-radius: var(--r-md);
+  background: var(--field);
+}
+
+.ecard__print h3 {
+  font-size: var(--step-1);
+  margin-bottom: 0.75rem;
+}
+
+.ecard__print dl {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ecard__print dt {
+  font-size: var(--step--1);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.ecard__print dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  .health,
+  .ecard__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .sos__primary,
+  .near {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .action {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+}
+
+/* The emergency card prints on its own. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .ecard__print,
+  .ecard__print * {
+    visibility: visible;
+  }
+
+  .ecard__print {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    border-color: #000;
+    background: #fff;
+    color: #000;
+  }
+}
+
+@media (hover: none) {
+  .live-card:hover,
+  .calc__result div:hover,
+  .sos__call:hover,
+  .near__link:hover,
+  .jump__link:hover,
+  .swap:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .breathe__orb[data-phase='in'],
+  .breathe__orb[data-phase='out'] {
+    transform: none;
+  }
+}

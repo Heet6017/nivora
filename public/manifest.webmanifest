@@ -1,0 +1,10 @@
+{
+  "name": "Nivora",
+  "short_name": "Nivora",
+  "description": "Daily smog plan for Indian families.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#e6eae1",
+  "theme_color": "#1e3328",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
