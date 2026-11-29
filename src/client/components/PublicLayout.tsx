@@ -54,6 +54,9 @@ export function PublicLayout({ children }: { children: ReactNode }) {
               <li>
                 <Link to="/how-it-works">How Nivora measures the air</Link>
               </li>
+              <li>
+                <Link to="/privacy">Privacy</Link>
+              </li>
             </ul>
           </div>
           <div>

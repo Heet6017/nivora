@@ -43,6 +43,7 @@ const publicPages = [
   ['index.html', META.home],
   ['guide/winter-smog.html', META.guide],
   ['how-it-works.html', META.howItWorks],
+  ['privacy.html', META.privacy],
 ];
 for (const [file, meta] of publicPages) await write(file, page(meta, render(meta.path)));
 await write('404.html', page(META.notFound, render('/this-page-does-not-exist')));
@@ -56,10 +57,7 @@ const shell = page({
 });
 for (const p of ['app', 'login', 'signup', 'onboarding']) await write(`${p}.html`, shell);
 
-await write(
-  '_redirects',
-  ['/app/*  /app  200', '/guide  /guide/winter-smog  301', ''].join('\n'),
-);
+await write('_redirects', ['/app/*  /app  200', '/guide  /guide/winter-smog  301', ''].join('\n'));
 await write(
   '_headers',
   [

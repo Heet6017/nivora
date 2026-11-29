@@ -6,6 +6,7 @@ import { Guide } from './pages/Guide';
 import { HowItWorks } from './pages/HowItWorks';
 import { Landing } from './pages/Landing';
 import { NotFound } from './pages/NotFound';
+import { Privacy } from './pages/Privacy';
 
 // Signed-in screens load on demand so public pages stay small and fast.
 const named = <K extends string>(load: () => Promise<Record<K, () => ReactNode>>, key: K) =>
@@ -28,6 +29,7 @@ export function AppRoutes() {
         <Route path="/" element={<Landing />} />
         <Route path="/guide/winter-smog" element={<Guide />} />
         <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="/login" element={<AuthPage mode="login" />} />
         <Route path="/signup" element={<AuthPage mode="signup" />} />
         <Route path="/onboarding" element={<Onboarding />} />

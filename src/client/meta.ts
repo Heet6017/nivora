@@ -20,6 +20,12 @@ export const META = {
       'How Nivora reads CPCB stations, converts PM2.5 and PM10 into India’s National AQI, finds the cleanest hours, and estimates what each choice saves.',
     path: '/how-it-works',
   },
+  privacy: {
+    title: 'Privacy | Nivora',
+    description:
+      'What Nivora stores, what stays on your device, who else sees data, and how to delete your account.',
+    path: '/privacy',
+  },
   notFound: {
     title: 'Page not found | Nivora',
     description: 'This page does not exist.',
