@@ -1,6 +1,26 @@
+<div align="center">
+
+<img src="public/favicon.svg" width="88" alt="Nivora logo">
+
 # Nivora
 
 **A GenAI assistant that helps Indian families plan their day around winter smog.**
+
+[![CI](https://github.com/Heet6017/nivora/actions/workflows/ci.yml/badge.svg)](https://github.com/Heet6017/nivora/actions/workflows/ci.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Express 5](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Railway-4169E1?logo=postgresql&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-GenAI-8E75B2?logo=googlegemini&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-112-2EA44F)
+![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2%20AA-0A7D3B)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+<img src="docs/images/landing.png" alt="Nivora landing page: 'Plan your family's day around the smog', with Delhi's live AQI of 387 (Very poor) and the cleanest hours of the day" width="90%">
+
+</div>
+
+---
 
 Nivora reads the official air quality for your city from CPCB monitoring stations, finds the
 cleanest hours of the day, and turns them into a plan for your commute, your children, your
