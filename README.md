@@ -6,6 +6,7 @@
 
 **A GenAI assistant that helps Indian families plan their day around winter smog.**
 
+[![Live site](https://img.shields.io/badge/Live%20site-nivora--8aj.pages.dev-2F6B4A?logo=cloudflare&logoColor=white)](https://nivora-8aj.pages.dev)
 [![CI](https://github.com/Heet6017/nivora/actions/workflows/ci.yml/badge.svg)](https://github.com/Heet6017/nivora/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -17,6 +18,8 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 <img src="docs/images/landing.png" alt="Nivora landing page: 'Plan your family's day around the smog', with Delhi's live AQI of 387 (Very poor) and the cleanest hours of the day" width="90%">
+
+**[▶ Open Nivora](https://nivora-8aj.pages.dev)**
 
 </div>
 
